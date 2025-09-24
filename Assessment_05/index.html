@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head> 
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>EMPLOYEE CARD</h1>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat-card">
+                <div class="stat-number" id="totalEmployees">0</div>
+                <div class="stat-label">Total Employees</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number" id="averageSalary">$0</div>
+                <div class="stat-label">Average Salary</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Search employees by name...">
+            </div>
+            <div class="filter-group">
+                <label for="departmentFilter">Department:</label>
+                <select id="departmentFilter">
+                    <option value="all">All Departments</option>
+                    <option value="Purchase">Purchase</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Sales">Sales</option>
+                    <option value="IT">IT</option>
+                    <option value="Audit">Audit</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="openAddModal()">Add Employee</button>
+        </div>
+
+        <!-- Employee Grid -->
+        <div id="employeeGrid" class="employee-grid"></div>
+
+        <div id="noResults" class="no-results" style="display: none;">
+            <h3>No employees found...</h3>
+        </div>
+
+        <div id="employeeModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modalTitle">Add New Employee</h2>
+                    <span class="close" onclick="closeModal()">&times;</span>
+                </div>
+                <form id="employeeForm">
+                    <div class="form-group">
+                        <label for="employeeName">Full Name </label>
+                        <input type="text" id="employeeName" required>
+                        <div class="error-message" id="nameError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="employeeDepartment">Department </label>
+                        <select id="employeeDepartment" required>
+                            <option value="">Select Department</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="Sales">Sales</option>
+                            <option value="IT">IT</option>
+                            <option value="Audit">Audit</option>
+                            <option value="Purchase">Purchase</option>
+                        </select>
+                        <div class="error-message" id="departmentError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="employeeSalary">Annual Salary </label>
+                        <input type="number" id="employeeSalary" required>
+                        <div class="error-message" id="salaryError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="employeePerformance">Performance Score (0-100) </label>
+                        <input type="number" id="employeePerformance" required>
+                        <div class="error-message" id="performanceError"></div>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary" id="submitBtn">Add Employee</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
